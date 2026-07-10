@@ -1,0 +1,40 @@
+---
+description: Extension module boundaries — pure logic vs thin entry-point wiring
+globs: src/**,test/**
+alwaysApply: false
+---
+
+# Module boundaries
+
+## Pure modules (unit-tested, no browser API imports)
+
+- `src/parseUsagePage.ts` — DOM → `ParsedUsage | null`
+- `src/badge.ts` — usage % → badge color/text
+- `src/render-usage.ts` — `UsageData` → popup HTML string
+
+Rules: zero `webextension-polyfill` imports; no side effects; all branching logic lives here.
+
+## Thin entry points (typecheck + manual load only)
+
+- `src/background.ts` — alarm, hidden tab refresh, storage, badge update
+- `src/content-script.ts` — message handler calling `parseUsagePage(document)`
+- `src/popup.ts` — read storage, render, trigger refresh message
+
+## Test layout
+
+```
+test/fixtures/*.html     # saved DOM snapshots
+test/*.test.ts           # Vitest + jsdom for pure modules
+test/smoke.test.ts       # pipeline sanity check
+```
+
+## Badge thresholds
+
+| State | Condition |
+|-------|-----------|
+| green | max(session%, weekly%) < 50 |
+| yellow | 50–80% |
+| red | > 80% |
+| gray/dashed | `stale: true` |
+
+Use the **worse** of session and weekly percent for color.

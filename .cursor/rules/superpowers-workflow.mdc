@@ -1,0 +1,28 @@
+---
+description: Superpowers spec→plan→implementation workflow for Cursor agents
+alwaysApply: true
+---
+
+# Superpowers workflow
+
+## Before coding
+
+1. Read the spec (`docs/superpowers/specs/`) — do not expand MVP scope without a new spec.
+2. Read the plan (`docs/superpowers/plans/`) — follow steps in order, check boxes when done.
+3. Check `.superpowers/sdd/progress.md` for what is already complete.
+
+## How to execute the plan in Cursor
+
+- **One task at a time:** pick the next unchecked task in the plan.
+- **TDD for pure modules:** failing test → verify RED → implement → verify GREEN → typecheck.
+- **Subagents:** for independent plan tasks, use the Task tool (`subagent_type: generalPurpose` or `explore`) with the task brief from the plan — do not pollute context with unrelated tasks.
+- **Verification:** run `bun test` and `bun run typecheck` after each task; manual Chrome + Firefox load only when the plan says so.
+- **Commits:** only when the user asks. The plan may include commit steps — treat those as user-requested.
+
+## Parser risk
+
+`parseUsagePage` is the highest-breakage surface. Always add/update HTML fixtures under `test/fixtures/` when changing parser logic. Assert `null` (not throw) on malformed DOM.
+
+## When blocked
+
+Stop and ask — do not guess DOM selectors, badge APIs, or manifest fields. Flag synthetic fixtures as a known limitation until tested on the live claude.ai page.
