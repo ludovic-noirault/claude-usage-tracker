@@ -36,7 +36,7 @@ Spec reference: `docs/superpowers/specs/2026-07-10-usage-widget-design.md`
 **Interfaces:**
 - Produces: a working `npm test` and `npm run typecheck` pipeline that later tasks build on. No app code yet.
 
-- [ ] **Step 1: Initialize git**
+- [x] **Step 1: Initialize git**
 
 ```bash
 git init
@@ -44,7 +44,7 @@ git status
 ```
 Expected: `Initialized empty Git repository...`, and `git status` shows the existing `docs/` and `.claude/` files as untracked.
 
-- [ ] **Step 2: Create `package.json`**
+- [x] **Step 2: Create `package.json`**
 
 ```json
 {
@@ -60,14 +60,14 @@ Expected: `Initialized empty Git repository...`, and `git status` shows the exis
 }
 ```
 
-- [ ] **Step 3: Install dependencies**
+- [x] **Step 3: Install dependencies**
 
 ```bash
 npm install -D esbuild@0.24.0 typescript@5.6.3 vitest@2.1.4 jsdom@25.0.1 webextension-polyfill@0.12.0 @types/webextension-polyfill@0.12.1 @types/node@22.7.5
 ```
 Expected: `package-lock.json` created, `node_modules/` populated, no errors.
 
-- [ ] **Step 4: Create `tsconfig.json`**
+- [x] **Step 4: Create `tsconfig.json`**
 
 ```json
 {
@@ -86,7 +86,7 @@ Expected: `package-lock.json` created, `node_modules/` populated, no errors.
 }
 ```
 
-- [ ] **Step 5: Create `vitest.config.ts`**
+- [x] **Step 5: Create `vitest.config.ts`**
 
 ```ts
 import { defineConfig } from 'vitest/config';
@@ -98,14 +98,14 @@ export default defineConfig({
 });
 ```
 
-- [ ] **Step 6: Create `.gitignore`**
+- [x] **Step 6: Create `.gitignore`**
 
 ```
 node_modules/
 dist/
 ```
 
-- [ ] **Step 7: Write the smoke test**
+- [x] **Step 7: Write the smoke test**
 
 `test/smoke.test.ts`:
 ```ts
@@ -118,7 +118,7 @@ describe('project scaffolding', () => {
 });
 ```
 
-- [ ] **Step 8: Run tests and typecheck, verify both pass**
+- [x] **Step 8: Run tests and typecheck, verify both pass**
 
 ```bash
 npm test
@@ -126,7 +126,7 @@ npm run typecheck
 ```
 Expected: `npm test` shows 1 passed test. `npm run typecheck` exits with no output/errors.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add package.json package-lock.json tsconfig.json vitest.config.ts .gitignore test/smoke.test.ts docs .claude
@@ -148,7 +148,7 @@ git commit -m "chore: scaffold project tooling"
 - Consumes: nothing (first app code).
 - Produces: `UsageLimit`, `ParsedUsage`, `UsageData` (from `src/types.ts`), and `parseUsagePage(doc: Document): ParsedUsage | null` (from `src/parseUsagePage.ts`) — used by Task 3 (`badge.ts`/`background.ts`) and Task 4 (`content-script.ts`).
 
-- [ ] **Step 1: Create shared types**
+- [x] **Step 1: Create shared types**
 
 `src/types.ts`:
 ```ts
@@ -168,7 +168,7 @@ export interface UsageData extends ParsedUsage {
 }
 ```
 
-- [ ] **Step 2: Create fixtures**
+- [x] **Step 2: Create fixtures**
 
 `test/fixtures/usage-page-full.html`:
 ```html
@@ -206,7 +206,7 @@ export interface UsageData extends ParsedUsage {
 </html>
 ```
 
-- [ ] **Step 3: Write the failing tests**
+- [x] **Step 3: Write the failing tests**
 
 `test/parseUsagePage.test.ts`:
 ```ts
@@ -244,14 +244,14 @@ describe('parseUsagePage', () => {
 });
 ```
 
-- [ ] **Step 4: Run tests to verify they fail**
+- [x] **Step 4: Run tests to verify they fail**
 
 ```bash
 npm test
 ```
 Expected: FAIL — `Cannot find module '../src/parseUsagePage'` (file doesn't exist yet).
 
-- [ ] **Step 5: Implement the parser**
+- [x] **Step 5: Implement the parser**
 
 `src/parseUsagePage.ts`:
 ```ts
@@ -284,7 +284,7 @@ export function parseUsagePage(doc: Document): ParsedUsage | null {
 }
 ```
 
-- [ ] **Step 6: Run tests to verify they pass**
+- [x] **Step 6: Run tests to verify they pass**
 
 ```bash
 npm test
@@ -292,7 +292,7 @@ npm run typecheck
 ```
 Expected: both tests pass, typecheck clean.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/types.ts src/parseUsagePage.ts test/parseUsagePage.test.ts test/fixtures
