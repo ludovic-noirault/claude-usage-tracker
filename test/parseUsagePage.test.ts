@@ -29,4 +29,27 @@ describe('parseUsagePage', () => {
 
     expect(result).toBeNull();
   });
+
+  it('returns null on a logged-out page', () => {
+    const doc = loadFixture('usage-page-logged-out.html');
+    expect(parseUsagePage(doc)).toBeNull();
+  });
+
+  it('returns null when session percent is malformed', () => {
+    const doc = loadFixture('usage-page-malformed.html');
+    expect(parseUsagePage(doc)).toBeNull();
+  });
+
+  it('never throws on unexpected document input', () => {
+    const brokenDoc = {
+      body: {
+        get innerText() {
+          throw new Error('DOM failure');
+        },
+      },
+    } as unknown as Document;
+
+    expect(() => parseUsagePage(brokenDoc)).not.toThrow();
+    expect(parseUsagePage(brokenDoc)).toBeNull();
+  });
 });

@@ -1,5 +1,6 @@
 import type { UsageData } from './types';
 import { colorForPercent } from './badge';
+import { formatRelativeTime } from './format-relative-time';
 
 function escapeHtml(text: string): string {
   return text
@@ -58,7 +59,7 @@ export function renderUsage(usage: UsageData): string {
       </div>
       ${renderLimitCard('Session', '5-hour window', usage.session.percentUsed, usage.session.resetsLabel, usage.stale)}
       ${renderLimitCard('Weekly', 'All models', usage.weekly.percentUsed, usage.weekly.resetsLabel, usage.stale)}
-      <p class="usage-meta">Updated ${checkedAt}</p>
+      <p class="usage-meta">Updated ${formatRelativeTime(usage.lastCheckedAt)}</p>
     </div>
   `;
 }

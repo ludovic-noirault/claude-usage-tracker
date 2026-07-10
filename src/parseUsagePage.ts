@@ -30,12 +30,16 @@ function extractFromSection(bodyText: string, sectionLabel: RegExp): UsageLimit 
 }
 
 export function parseUsagePage(doc: Document): ParsedUsage | null {
-  const bodyText = getBodyText(doc);
+  try {
+    const bodyText = getBodyText(doc);
 
-  const session = extractFromSection(bodyText, /Current session/i);
-  const weekly = extractFromSection(bodyText, /All models/i);
+    const session = extractFromSection(bodyText, /Current session/i);
+    const weekly = extractFromSection(bodyText, /All models/i);
 
-  if (!session || !weekly) return null;
+    if (!session || !weekly) return null;
 
-  return { session, weekly };
+    return { session, weekly };
+  } catch {
+    return null;
+  }
 }
