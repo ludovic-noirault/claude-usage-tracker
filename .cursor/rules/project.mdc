@@ -1,0 +1,38 @@
+---
+description: Project context, commands, and doc pointers for the usage widget extension
+alwaysApply: true
+---
+
+# Claude Usage Browser Widget
+
+Personal Manifest V3 extension (Chrome + Firefox): color-coded toolbar badge + popup for claude.ai usage.
+
+## Commands (use bun, not npm)
+
+```bash
+bun install
+bun test
+bun run typecheck
+bun run build
+```
+
+## Source of truth (read before implementing)
+
+| Doc | Purpose |
+|-----|---------|
+| `docs/superpowers/specs/2026-07-10-usage-widget-design.md` | Architecture, constraints, MVP scope |
+| `docs/superpowers/plans/2026-07-10-usage-widget-v1.md` | Step-by-step implementation plan with checkboxes |
+| `.superpowers/sdd/progress.md` | Completed tasks ledger |
+
+## Current progress
+
+- **Done:** Tasks 1–5 (full extension, `bun run build` → `dist/`)
+- **Pending:** Manual verification in Chrome + Firefox (plan steps 9–10)
+
+## Hard constraints (do not re-derive)
+
+- `webextension-polyfill` → `browser.*` only, never `chrome.*`
+- `host_permissions`: `["https://claude.ai/*"]` only
+- Background owns refresh (15 min alarm + on-demand); popup reads cache only
+- `parseUsagePage(doc)` never throws — returns `null` on bad DOM → stale state
+- No options page, notifications, retry-backoff, or telemetry in v1
