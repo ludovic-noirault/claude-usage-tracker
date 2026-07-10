@@ -21,11 +21,16 @@ Dependencies are managed with [bun](https://bun.sh).
 bun install       # install dependencies
 bun test          # run unit tests (vitest)
 bun run typecheck # type-check with tsc
-bun run build     # bundle the extension into dist/
+bun run build     # bundle into dist/chrome/ and dist/firefox/
 ```
 
 ### Loading the extension locally
 
-**Chrome:** open `chrome://extensions`, enable Developer Mode, click "Load unpacked", select `dist/`.
+**Chrome:** open `chrome://extensions`, enable Developer Mode, click "Load unpacked", select `dist/chrome/`.
 
-**Firefox:** open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", select `dist/manifest.json`.
+**Firefox:** open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", select `dist/firefox/manifest.json`.
+
+### CI and releases
+
+- Pull requests and `main` run tests, typecheck, and build via GitHub Actions.
+- Push a tag like `v0.1.0` (matching `package.json` and `manifest.json` version) to publish Chrome and Firefox zip assets on GitHub Releases.
