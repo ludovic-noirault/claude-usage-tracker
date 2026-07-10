@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@types/jsdom": "^28.0.3",
     "@types/node": "22.7.5",
     "@types/webextension-polyfill": "0.12.1",
     "esbuild": "0.24.0",
