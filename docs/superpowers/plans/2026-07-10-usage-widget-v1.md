@@ -313,7 +313,7 @@ git commit -m "feat: add DOM usage parser with fixture tests"
 - Consumes: `UsageData` (from `src/types.ts`, Task 2).
 - Produces: `computeBadgeColor(usage: UsageData): string`, `computeBadgeText(usage: UsageData): string` (from `src/badge.ts`) — used by `background.ts` and available for Task 5 if needed. `background.ts` listens for `{ type: 'refreshNow' }` runtime messages (consumed by Task 5's popup) and sends `{ type: 'checkUsage' }` messages to tabs (consumed by Task 4's content script), expecting a `ParsedUsage | null` reply.
 
-- [ ] **Step 1: Write the failing badge tests**
+- [x] **Step 1: Write the failing badge tests**
 
 `test/badge.test.ts`:
 ```ts
@@ -360,14 +360,14 @@ describe('computeBadgeText', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 ```bash
 npm test
 ```
 Expected: FAIL — `Cannot find module '../src/badge'`.
 
-- [ ] **Step 3: Implement badge logic**
+- [x] **Step 3: Implement badge logic**
 
 `src/badge.ts`:
 ```ts
@@ -388,7 +388,7 @@ export function computeBadgeText(usage: UsageData): string {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 ```bash
 npm test
@@ -396,7 +396,7 @@ npm run typecheck
 ```
 Expected: all badge tests pass, typecheck clean.
 
-- [ ] **Step 5: Implement the background service worker**
+- [x] **Step 5: Implement the background service worker**
 
 `src/background.ts`:
 ```ts
@@ -483,7 +483,7 @@ browser.runtime.onMessage.addListener((message) => {
 void refreshUsage();
 ```
 
-- [ ] **Step 6: Create the manifest**
+- [x] **Step 6: Create the manifest**
 
 `manifest.json`:
 ```json
@@ -512,7 +512,7 @@ void refreshUsage();
 ```
 Note: both `service_worker` (Chrome) and `scripts` (Firefox MV3) keys are set for cross-browser compatibility; each browser ignores the key it doesn't use.
 
-- [ ] **Step 7: Run typecheck**
+- [x] **Step 7: Run typecheck**
 
 ```bash
 npm run typecheck
