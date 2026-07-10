@@ -26,9 +26,8 @@ bun run build
 
 ## Current progress
 
-- **Done:** Tasks 1–3 (scaffolding, parser, badge, background, manifest)
-- **Next:** Task 4 — content script (`checkUsage` message handler)
-- **Then:** Task 5 (popup + build + manual verify)
+- **Done:** Tasks 1–5 (full extension, `bun run build` → `dist/`)
+- **Pending:** Manual verification in Chrome + Firefox (plan steps 9–10)
 
 ## Hard constraints (do not re-derive)
 

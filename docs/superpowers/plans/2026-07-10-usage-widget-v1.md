@@ -537,7 +537,7 @@ git commit -m "feat: add badge logic and background refresh worker"
 - Consumes: `parseUsagePage` (from `src/parseUsagePage.ts`, Task 2).
 - Produces: a `browser.runtime.onMessage` listener that responds to `{ type: 'checkUsage' }` (sent by `background.ts` from Task 3) with `ParsedUsage | null`.
 
-- [ ] **Step 1: Implement the content script**
+- [x] **Step 1: Implement the content script**
 
 `src/content-script.ts`:
 ```ts
@@ -553,7 +553,7 @@ browser.runtime.onMessage.addListener((message): ParsedUsage | null | undefined 
 
 This file is pure wiring around the already-tested `parseUsagePage` — no new test cycle needed here (per Global Constraints); it's verified by typecheck now and manual load-unpacked testing in Task 5.
 
-- [ ] **Step 2: Run typecheck**
+- [x] **Step 2: Run typecheck**
 
 ```bash
 npm run typecheck
@@ -583,7 +583,7 @@ git commit -m "feat: add content script for usage page scraping"
 - Consumes: `UsageData` (from `src/types.ts`, Task 2).
 - Produces: `renderUsage(usage: UsageData): string` (pure, from `src/render-usage.ts`) consumed by `popup.ts`. Final deliverable: `npm run build` produces a loadable `dist/` extension.
 
-- [ ] **Step 1: Write the failing render tests**
+- [x] **Step 1: Write the failing render tests**
 
 `test/render-usage.test.ts`:
 ```ts
@@ -617,14 +617,14 @@ describe('renderUsage', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 ```bash
 npm test
 ```
 Expected: FAIL — `Cannot find module '../src/render-usage'`.
 
-- [ ] **Step 3: Implement the pure render function**
+- [x] **Step 3: Implement the pure render function**
 
 `src/render-usage.ts`:
 ```ts
@@ -652,7 +652,7 @@ export function renderUsage(usage: UsageData): string {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 ```bash
 npm test
@@ -660,7 +660,7 @@ npm run typecheck
 ```
 Expected: all render tests pass, typecheck clean.
 
-- [ ] **Step 5: Implement the popup entry point**
+- [x] **Step 5: Implement the popup entry point**
 
 `src/popup.ts`:
 ```ts
@@ -689,7 +689,7 @@ async function init(): Promise<void> {
 void init();
 ```
 
-- [ ] **Step 6: Create popup HTML and CSS**
+- [x] **Step 6: Create popup HTML and CSS**
 
 `popup.html`:
 ```html
@@ -719,7 +719,7 @@ body { font-family: system-ui, sans-serif; width: 220px; padding: 12px; }
 button { width: 100%; padding: 6px; margin-top: 8px; }
 ```
 
-- [ ] **Step 7: Create the build script**
+- [x] **Step 7: Create the build script**
 
 `build.mjs`:
 ```js
@@ -747,7 +747,7 @@ copyFileSync('popup.css', 'dist/popup.css');
 console.log('Build complete: dist/');
 ```
 
-- [ ] **Step 8: Run the full build**
+- [x] **Step 8: Run the full build**
 
 ```bash
 npm run build

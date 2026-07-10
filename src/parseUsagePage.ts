@@ -1,25 +1,39 @@
 import type { ParsedUsage, UsageLimit } from './types';
 
-function extractLimit(text: string, keyword: RegExp): UsageLimit | null {
-  const idx = text.search(keyword);
-  if (idx === -1) return null;
+function getBodyText(doc: Document): string {
+  const body = doc.body;
+  if (!body) return '';
+  const raw = (body as HTMLElement).innerText ?? body.textContent ?? '';
+  return raw.replace(/\s+/g, ' ').trim();
+}
 
-  const window = text.slice(idx, idx + 200);
-  const percentMatch = window.match(/(\d{1,3})%\s*used/i);
-  const resetMatch = window.match(/resets?\s+(?:in\s+)?([^.]{1,40}?)(?:\.|$)/i);
-  if (!percentMatch || !resetMatch) return null;
+function parsePercent(value: string): number | null {
+  const percentUsed = Number(value);
+  if (!Number.isFinite(percentUsed) || percentUsed < 0 || percentUsed > 100) return null;
+  return percentUsed;
+}
 
-  const percentUsed = Number(percentMatch[1]);
-  if (percentUsed < 0 || percentUsed > 100) return null;
+function extractFromSection(bodyText: string, sectionLabel: RegExp): UsageLimit | null {
+  const sectionMatch = bodyText.match(
+    new RegExp(`${sectionLabel.source}([\\s\\S]*?)(\\d{1,3})%\\s*used`, sectionLabel.flags),
+  );
+  if (!sectionMatch) return null;
 
-  return { percentUsed, resetsLabel: resetMatch[1].trim() };
+  const percentUsed = parsePercent(sectionMatch[2]);
+  if (percentUsed === null) return null;
+
+  const between = sectionMatch[1];
+  const resetMatch = between.match(/resets?\s+(?:in\s+)?(.+?)(?:\s*\d{1,3}%|$)/i);
+  const resetsLabel = resetMatch?.[1]?.trim() || 'unknown';
+
+  return { percentUsed, resetsLabel };
 }
 
 export function parseUsagePage(doc: Document): ParsedUsage | null {
-  const text = (doc.body.textContent || '').replace(/\s+/g, ' ');
+  const bodyText = getBodyText(doc);
 
-  const session = extractLimit(text, /session/i);
-  const weekly = extractLimit(text, /week/i);
+  const session = extractFromSection(bodyText, /Current session/i);
+  const weekly = extractFromSection(bodyText, /All models/i);
 
   if (!session || !weekly) return null;
 

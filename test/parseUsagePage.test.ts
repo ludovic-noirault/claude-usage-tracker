@@ -18,12 +18,12 @@ describe('parseUsagePage', () => {
     const result = parseUsagePage(doc);
 
     expect(result).toEqual({
-      session: { percentUsed: 72, resetsLabel: '3h 20m' },
-      weekly: { percentUsed: 45, resetsLabel: '4 days' },
+      session: { percentUsed: 72, resetsLabel: '3 hr 20 min' },
+      weekly: { percentUsed: 45, resetsLabel: 'Tuesday' },
     });
   });
 
-  it('returns null when the weekly section is missing', () => {
+  it('returns null when the All models weekly section is missing', () => {
     const doc = loadFixture('usage-page-missing-weekly.html');
     const result = parseUsagePage(doc);
 

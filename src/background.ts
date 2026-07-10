@@ -2,11 +2,11 @@ import browser from 'webextension-polyfill';
 import { computeBadgeColor, computeBadgeText } from './badge';
 import type { ParsedUsage, UsageData } from './types';
 
-const USAGE_URL = 'https://claude.ai/new#settings/usage';
+const USAGE_URL = 'https://claude.ai/settings/usage';
 const ALARM_NAME = 'refresh-usage';
 const REFRESH_MINUTES = 15;
 const SCRAPE_TIMEOUT_MS = 10000;
-const SPA_RENDER_DELAY_MS = 1500;
+const SPA_RENDER_DELAY_MS = 2500;
 
 async function setBadge(usage: UsageData): Promise<void> {
   await browser.action.setBadgeText({ text: computeBadgeText(usage) });

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claude Usage</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <span class="popup-header__mark" aria-hidden="true">◈</span>
+      <div>
+        <h1 class="popup-header__title">Claude Usage</h1>
+        <p class="popup-header__subtitle">Plan limits at a glance</p>
+      </div>
+    </header>
+    <main id="app" class="popup-main">
+      <div class="loading-state">
+        <div class="loading-state__spinner" aria-hidden="true"></div>
+        <p class="loading-state__text">Loading…</p>
+      </div>
+    </main>
+    <footer class="popup-footer">
+      <button id="refresh" type="button" class="refresh-btn">
+        <span class="refresh-btn__icon" aria-hidden="true">↻</span>
+        Refresh now
+      </button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

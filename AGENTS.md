@@ -37,5 +37,5 @@ bun install && bun test && bun run typecheck && bun run build
 ## Current state (update as tasks complete)
 
 - Branch: `feat/usage-widget-v1`
-- Tasks 1–3: done (tooling, parser, badge, background, manifest)
-- Task 4+: content script, popup, build, manual verify
+- Tasks 1–5: done (full extension buildable in `dist/`)
+- Pending: manual Chrome + Firefox load-unpacked verification

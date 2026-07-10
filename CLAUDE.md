@@ -11,8 +11,8 @@ Active development on branch `feat/usage-widget-v1`.
 | 1 — Scaffolding & tooling | Done |
 | 2 — Types & DOM parser (TDD) | Done |
 | 3 — Badge + background + manifest | Done |
-| 4 — Content script | **Next** |
-| 5 — Popup + build + manual verify | Pending |
+| 4 — Content script | Done |
+| 5 — Popup + build | Done (manual verify pending) |
 
 Progress ledger: `.superpowers/sdd/progress.md`
 
@@ -32,7 +32,7 @@ Key architectural decisions from that spec (do not re-derive, just follow):
 - **Manifest V3**, plain TypeScript (no UI framework), bundled with esbuild, using
   `webextension-polyfill` for the cross-browser `browser.*` API.
 - **Data source is DOM scraping**, not a reverse-engineered API: a content script parses
-  `claude.ai/new#settings/usage` via a pure `parseUsagePage(doc): UsageData | null` function
+  `claude.ai/settings/usage` via a pure `parseUsagePage(doc): UsageData | null` function
   that never throws — it returns `null` on any unexpected structure, which is the mechanism
   that drives the stale-data state.
 - **Background service worker** owns a 15-minute `chrome.alarms` timer that opens a hidden tab,
@@ -61,10 +61,10 @@ src/
   types.ts              # UsageLimit, ParsedUsage, UsageData
   parseUsagePage.ts     # pure DOM parser (unit-tested)
   badge.ts              # pure badge color/text logic (unit-tested)
-  render-usage.ts       # (planned) pure popup render
+  render-usage.ts       # pure popup HTML render (unit-tested)
   background.ts         # service worker: alarm, hidden tab refresh, storage
-  content-script.ts     # (planned) message handler
-  popup.ts              # (planned) popup wiring
+  content-script.ts     # message handler → parseUsagePage(document)
+  popup.ts              # popup wiring: read storage, render, refresh button
 test/
   fixtures/*.html       # parser HTML snapshots
   *.test.ts             # vitest tests
