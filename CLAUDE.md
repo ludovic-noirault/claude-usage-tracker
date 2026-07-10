@@ -57,6 +57,9 @@ bun run build     # bundle the extension into dist/
 ## Project layout
 
 ```
+public/
+  popup.html            # popup shell (copied to dist/)
+  popup.css             # popup styles (copied to dist/)
 src/
   types.ts              # UsageLimit, ParsedUsage, UsageData
   parseUsagePage.ts     # pure DOM parser (unit-tested)

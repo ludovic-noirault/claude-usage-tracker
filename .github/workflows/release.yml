@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Verify tag matches package version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          MANIFEST_VERSION="$(node -p "require('./manifest.json').version")"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ] || [ "$TAG_VERSION" != "$MANIFEST_VERSION" ]; then
+            echo "Tag version ($TAG_VERSION) must match package.json ($PKG_VERSION) and manifest.json ($MANIFEST_VERSION)"
+            exit 1
+          fi
+
+      - name: Run tests
+        run: bun test
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Build extension packages
+        run: bun run build
+
+      - name: Package Chrome build
+        run: |
+          cd dist/chrome
+          zip -r "../../claude-usage-chrome-${GITHUB_REF_NAME#v}.zip" .
+
+      - name: Package Firefox build
+        run: |
+          cd dist/firefox
+          zip -r "../../claude-usage-firefox-${GITHUB_REF_NAME#v}.zip" .
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            claude-usage-chrome-*.zip
+            claude-usage-firefox-*.zip
+          generate_release_notes: true

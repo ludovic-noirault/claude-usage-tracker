@@ -20,6 +20,10 @@ Rules: zero `webextension-polyfill` imports; no side effects; all branching logi
 - `src/content-script.ts` — message handler calling `parseUsagePage(document)`
 - `src/popup.ts` — read storage, render, trigger refresh message
 
+## Static assets
+
+- `public/popup.html` and `public/popup.css` — popup shell and styles, copied flat into each `dist/*` package at build time.
+
 ## Test layout
 
 ```
