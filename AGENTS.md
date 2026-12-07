@@ -15,7 +15,7 @@ This repo is optimized for AI-assisted development via **Superpowers** (spec →
 |-------|------------|
 | Orient | Read spec + plan; check progress ledger |
 | Execute | Pick next unchecked task; use TDD for pure modules |
-| Verify | `bun test` + `bun run typecheck`; manual browser test when plan requires |
+| Verify | `bun run test` + `bun run typecheck`; manual browser test when plan requires |
 | Continue | Use Task subagents for large independent tasks to keep context clean |
 
 ## Skills to invoke (when relevant)
@@ -31,7 +31,7 @@ This repo is optimized for AI-assisted development via **Superpowers** (spec →
 ## Quick commands
 
 ```bash
-bun install && bun test && bun run typecheck && bun run build
+bun install && bun run test && bun run typecheck && bun run build
 ```
 
 ## Current state (update as tasks complete)
