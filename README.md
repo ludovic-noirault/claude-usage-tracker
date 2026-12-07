@@ -19,16 +19,35 @@ Dependencies are managed with [bun](https://bun.sh).
 
 ```bash
 bun install       # install dependencies
-bun test          # run unit tests (vitest)
+bun run test      # run unit tests (vitest)
 bun run typecheck # type-check with tsc
 bun run build     # bundle into dist/chrome/ and dist/firefox/
 ```
 
-### Loading the extension locally
+### Installing in your browser
 
-**Chrome:** open `chrome://extensions`, enable Developer Mode, click "Load unpacked", select `dist/chrome/`.
+The extension is not on the Chrome Web Store or Firefox Add-ons, so it installs in developer
+mode only. You need to be signed in to claude.ai in the same browser for the refresh to work.
 
-**Firefox:** open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", select `dist/firefox/manifest.json`.
+Get the files one of two ways:
+
+- **From a release:** download `claude-usage-chrome-<version>.zip` (or the Firefox zip) from
+  GitHub Releases and unzip it into a folder you will keep.
+- **From source:** run `bun install && bun run build`, then use `dist/chrome/` or `dist/firefox/`.
+
+**Chromium-based browsers (Chrome, Helium, Brave, Edge):**
+
+1. Open `chrome://extensions` (`edge://extensions` in Edge).
+2. Turn on Developer mode.
+3. Click "Load unpacked" and select the folder holding `manifest.json`.
+4. Pin the extension to the toolbar to see the badge.
+
+The browser loads the folder in place: deleting or moving it breaks the extension. After a
+rebuild or a newer release in the same folder, click the reload button on the extension's card.
+
+**Firefox:** open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and
+select `manifest.json` in the Firefox folder. Firefox removes temporary add-ons on restart, so
+repeat this after each restart.
 
 ### CI and releases
 

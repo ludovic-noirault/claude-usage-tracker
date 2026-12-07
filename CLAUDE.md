@@ -49,7 +49,7 @@ Dependencies are managed with **bun** (not npm).
 
 ```bash
 bun install       # install dependencies
-bun test          # run unit tests (vitest)
+bun run test      # run unit tests (vitest)
 bun run typecheck # type-check with tsc
 bun run build     # bundle the extension into dist/
 ```
